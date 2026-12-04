@@ -1,135 +1,173 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { TemplateCard } from "@/components/catalog/TemplateCard";
-import { SAMPLE_TEMPLATES, CATEGORIES } from "@/data/templates";
-import { Search, Sparkles, LayoutGrid, Grid3X3 } from "lucide-react";
+import { TemplatesCatalogClient } from "@/components/catalog/TemplatesCatalogClient";
+import { CATEGORIES, SAMPLE_TEMPLATES } from "@/data/templates";
+import { Sparkles, CheckCircle2, ChevronRight } from "lucide-react";
+
+const firstPreview = SAMPLE_TEMPLATES[0].thumbnail || SAMPLE_TEMPLATES[0].backgroundImage;
+
+export const metadata: Metadata = {
+  title: "Free Invitation Card Templates & Designs Online | InvitationCardMaker.in",
+  description:
+    "Browse 40+ free invitation card designs for Indian weddings, engagement ceremonies, 1st birthdays, baby showers, Griha Pravesh, and Namkaran. Customize invitation card backgrounds with name editing free and download in 300 DPI.",
+  keywords: [
+    "invitation card",
+    "invitation card design",
+    "invitation card maker",
+    "wedding invitation card",
+    "wedding invitation templates",
+    "marriage invitation card",
+    "engagement invitation card",
+    "engagement invitation card with name editing free",
+    "birthday invitation card",
+    "1st birthday invitation card",
+    "create birthday invitation card online free",
+    "baby shower invitation",
+    "baby shower invitation card",
+    "invitation card background",
+    "invitation background",
+  ],
+  alternates: {
+    canonical: "/templates",
+  },
+  openGraph: {
+    title: "Free Invitation Card Templates & Designs Online | InvitationCardMaker.in",
+    description:
+      "Customize wedding invitation templates, engagement cards, birthday invitations, and baby shower cards online for free in 300 DPI.",
+    url: "https://invitationcardmaker.in/templates",
+    siteName: "InvitationCardMaker.in",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: firstPreview,
+        width: 731,
+        height: 1024,
+        alt: "Indian Invitation Card Templates Collection",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Invitation Card Templates & Designs Online",
+    description:
+      "Design and download 300 DPI wedding, birthday, engagement, and baby shower invitation cards online for free.",
+    images: [firstPreview],
+  },
+};
 
 export default function TemplatesPage() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [isCompact, setIsCompact] = useState<boolean>(true);
-
-  const filteredTemplates = SAMPLE_TEMPLATES.filter((t) => {
-    const matchesCat = selectedCategory === "all" || t.category === selectedCategory;
-    const matchesSearch =
-      searchQuery.trim() === "" ||
-      t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      t.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase())) ||
-      t.categoryName.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCat && matchesSearch;
-  });
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Indian Invitation Card Templates",
+    description:
+      "Browse customizable wedding invitation templates, engagement cards, birthday invitation cards, baby shower invites, and housewarming designs.",
+    url: "https://invitationcardmaker.in/templates",
+    numberOfItems: SAMPLE_TEMPLATES.length,
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-200">
       <Navbar />
 
+      <script
+        id="templates-collection-jsonld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+      />
+
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
         {/* Header Title */}
-        <div className="text-center max-w-2xl mx-auto mb-8">
+        <div className="text-center max-w-3xl mx-auto mb-8">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25 mb-3 shadow-sm">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>High-Resolution Invitation Catalog</span>
+            <span>High-Resolution Invitation Card Maker • 100% Free</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-serif font-bold text-foreground tracking-tight">
-            Indian Invitation Card Templates
+            Free Invitation Card Templates &amp; Designs
           </h1>
-          <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
-            Click any template to customize names, wedding dates, or baby details. Add a Google Maps venue QR code and download in 300 DPI for WhatsApp and print.
+          <p className="text-sm text-muted-foreground mt-2.5 leading-relaxed">
+            Explore ready-to-edit wedding invitation templates, engagement invitation cards with name editing free, 1st birthday cards, baby shower invitations, and Griha Pravesh designs. Pick any invitation card background, add your Google Maps QR code, and download in 300 DPI.
           </p>
         </div>
 
-        {/* Search & Category Filter Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
-          {/* Category Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0 scrollbar-none">
-            {CATEGORIES.map((cat) => (
-              <button
+        <TemplatesCatalogClient />
+
+        {/* Category Quick Links */}
+        <section className="mt-16 pt-10 border-t border-border">
+          <h2 className="text-xl sm:text-2xl font-serif font-bold text-foreground mb-4">
+            Browse Invitation Cards by Occasion
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {CATEGORIES.filter((c) => c.slug !== "all").map((cat) => (
+              <Link
                 key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.slug)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
-                  selectedCategory === cat.slug
-                    ? "bg-amber-500 text-white shadow-md shadow-amber-500/20 font-semibold"
-                    : "bg-card border border-border text-muted-foreground hover:text-foreground hover:border-amber-500/40"
-                }`}
+                href={`/templates/${cat.slug}`}
+                className="p-4 rounded-2xl bg-card border border-border hover:border-amber-500/50 transition-all group flex flex-col justify-between"
               >
-                {cat.name}
-              </button>
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground group-hover:text-amber-500 transition-colors flex items-center justify-between">
+                    <span>{cat.name}</span>
+                    <ChevronRight className="w-4 h-4 opacity-60 group-hover:translate-x-0.5 transition-transform" />
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                    {cat.description}
+                  </p>
+                </div>
+                <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400 mt-3">
+                  {cat.count} Templates →
+                </span>
+              </Link>
             ))}
           </div>
+        </section>
 
-          {/* Search Box & View Density Toggle */}
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            <div className="relative flex-1 sm:w-64">
-              <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search templates, themes..."
-                className="w-full pl-9 pr-3 py-2 bg-card border border-border rounded-xl text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:border-amber-500 transition-colors"
-              />
+        {/* Rich Editorial Guide for SEO & Visitors */}
+        <section className="mt-12 p-6 sm:p-8 rounded-3xl bg-card border border-border shadow-sm">
+          <div className="max-w-4xl space-y-5">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-500">
+                Complete Guide
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-foreground mt-1">
+                Choosing the Right Invitation Card Design &amp; Background
+              </h2>
             </div>
 
-            {/* Density Toggle Button */}
-            <div className="flex items-center bg-card border border-border rounded-xl p-1 shrink-0">
-              <button
-                type="button"
-                onClick={() => setIsCompact(true)}
-                title="Small Compact View"
-                className={`p-1.5 rounded-lg text-xs transition-colors ${
-                  isCompact ? "bg-amber-500 text-white shadow-sm" : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Grid3X3 className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsCompact(false)}
-                title="Detailed View"
-                className={`p-1.5 rounded-lg text-xs transition-colors ${
-                  !isCompact ? "bg-amber-500 text-white shadow-sm" : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <LayoutGrid className="w-4 h-4" />
-              </button>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Every family celebration deserves an invitation card that feels warm, personal, and easy to read on a phone screen. Whether you are planning a grand Hindu marriage invitation card, a modern engagement invitation, or a joyful 1st birthday invitation card, starting with a well-balanced invitation background saves hours of formatting. Each template in our invitation card maker pairs illustrated cultural artwork—such as marigold torans, sacred Ganesha motifs, royal mandaps, and pastel nursery cradles—with clean typography zones so your names, muhurat, and venue stand out clearly.
+            </p>
+
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Many families ask whether they should send a heavy wedding invitation video or a crisp digital card. While videos can take time to buffer or get compressed by messaging apps, a 300 DPI digital wedding invitation card opens instantly on WhatsApp, keeps every detail readable at a glance, and can also be printed at any local photo lab or offset press. You can even create a birthday invitation card online free or edit an engagement invitation card with name editing free right from your phone—no sign-up or watermark required.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div className="p-4 rounded-2xl bg-secondary/50 border border-border/70">
+                <h3 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0" />
+                  <span>Wedding, Marriage &amp; Engagement Invites</span>
+                </h3>
+                <p className="text-xs text-muted-foreground leading-relaxed pl-6">
+                  Customize Lagna Patrika, Vivah Nimantran, and engagement invitation cards with regional Marathi, Hindi, and English fonts plus a scannable Google Maps venue QR code.
+                </p>
+              </div>
+              <div className="p-4 rounded-2xl bg-secondary/50 border border-border/70">
+                <h3 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0" />
+                  <span>Birthday, Baby Shower &amp; Home Ceremonies</span>
+                </h3>
+                <p className="text-xs text-muted-foreground leading-relaxed pl-6">
+                  Personalize baby shower invitation cards (Godh Bharai &amp; Dohale Jevan), 1st birthday party invites, Namkaran Sanskar, and Griha Pravesh cards in under two minutes.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-
-        {/* Templates Grid (Compact Small or Detailed) */}
-        {filteredTemplates.length > 0 ? (
-          isCompact ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
-              {filteredTemplates.map((template) => (
-                <TemplateCard key={template.id} template={template} compact={true} />
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {filteredTemplates.map((template) => (
-                <TemplateCard key={template.id} template={template} compact={false} />
-              ))}
-            </div>
-          )
-        ) : (
-          <div className="text-center py-20 border border-dashed border-border rounded-2xl bg-card/40">
-            <p className="text-muted-foreground text-sm">No templates matched your search criteria.</p>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedCategory("all");
-                setSearchQuery("");
-              }}
-              className="mt-3 text-xs text-amber-500 font-semibold hover:underline"
-            >
-              Reset All Filters
-            </button>
-          </div>
-        )}
+        </section>
       </main>
 
       <Footer />

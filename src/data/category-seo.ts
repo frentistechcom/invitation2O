@@ -137,10 +137,11 @@ export const CATEGORY_SEO_DATA: Record<string, CategorySeoData> = {
     leadParagraph:
       "Craft timeless Indian wedding cards, Hindu Vivah Nimantran Patrika, and royal wedding invitations online. Personalize Dulha-Dulhan names, Sangeet & Haldi dates, and add an interactive Google Maps venue locator.",
     detailedGuide: {
-      heading: "Design Royal Indian Wedding Invitations with Ease",
+      heading: "Design Royal Indian Wedding, Marriage & Engagement Invitations with Ease",
       paragraphs: [
-        "An Indian wedding is a magnificent multi-day celebration of heritage, family love, and sacred rituals. From Ganesh Pooja and Haldi-Mehendi to Sangeet and Pheras, your wedding invitation sets the royal expectation for your big day.",
-        "Our free online wedding card maker offers authentic traditional motifs like Lord Ganesha, Kalash, royal elephants, peacock feathers, and gold foil borders. Add your Google Maps venue link to create an interactive QR code that makes venue navigation effortless for your guests.",
+        "An Indian wedding is a multi-day celebration of heritage, family warmth, and sacred rituals. From Ganesh Pooja, Engagement (Sagai), and Haldi-Mehendi to Sangeet and Pheras, your wedding invitation card sets the tone for the entire celebration.",
+        "Whether you are looking for traditional marriage invitation card layouts, royal wedding invitation templates, or an engagement invitation card with name editing free, our online invitation card maker lets you customize every line of text in seconds. Each invitation card background is crafted with authentic cultural motifs like Lord Ganesha, Kalash, royal elephants, peacock feathers, and gold foil borders.",
+        "Instead of waiting days for a designer or sending heavy wedding invitation video files that buffer and lose clarity on WhatsApp, you can download a crisp 300 DPI digital wedding invitation card that opens instantly on every guest's phone—and prints cleanly at any local offset press.",
       ],
     },
     keyFeatures: [
@@ -196,13 +197,21 @@ export const CATEGORY_SEO_DATA: Record<string, CategorySeoData> = {
       },
     ],
     stuffedKeywords: [
+      "wedding invitation card",
+      "wedding invitation",
+      "wedding invitation templates",
+      "marriage invitation card",
+      "engagement invitation card",
+      "engagement invitation",
+      "engagement invitation card with name editing free",
+      "invitation card design",
+      "invitation card background",
       "indian wedding invitation card maker online free",
       "hindu wedding card templates with ganesh shloka",
       "digital wedding invitation card maker whatsapp",
       "lagna patrika maker online in marathi and english",
       "royal wedding invitation card with google maps qr code",
       "free online shaadi card maker 300 dpi print download",
-      "online indian wedding card editor no watermark",
     ],
   },
 
@@ -217,10 +226,10 @@ export const CATEGORY_SEO_DATA: Record<string, CategorySeoData> = {
     leadParagraph:
       "Celebrate the mother-to-be with joyous baby shower and Dohale Jevan invitations. Choose from floral swings, Bal Gopal themes, and pastel nurseries with bilingual English, Hindi, and Marathi wording.",
     detailedGuide: {
-      heading: "Celebrate the Miracle on the Way",
+      heading: "Celebrate the Miracle on the Way with Custom Baby Shower Invitations",
       paragraphs: [
         "In Indian culture, welcoming a new baby begins months before birth with sacred celebrations like Godh Bharai (North India), Dohale Jevan & Oti Bharane (Maharashtra), Seemantham & Valaikappu (South India), and Shrimant (Gujarat).",
-        "Our free online baby shower studio provides culturally authentic and contemporary Western pastel templates with zero watermarks and instant 300 DPI downloads.",
+        "With our free invitation card maker, you can design a warm baby shower invitation card in minutes without needing design skills. Pick a soft floral swing, Bal Gopal, or pastel nursery invitation background, personalize the parents-to-be names, lunch timings, and venue QR code, and export in 300 DPI with zero watermarks.",
       ],
     },
     keyFeatures: [
@@ -259,11 +268,15 @@ export const CATEGORY_SEO_DATA: Record<string, CategorySeoData> = {
       },
     ],
     stuffedKeywords: [
+      "baby shower invitation",
+      "baby shower invitation card",
       "baby shower invitation card maker online free",
       "godh bharai invitation card in hindi and english",
       "dohale jevan invitation card maker in marathi",
       "seemantham invitation card maker online",
       "valaikappu invitation card in tamil",
+      "invitation card design",
+      "invitation background",
       "baby shower whatsapp invitation with venue qr code",
     ],
   },
@@ -281,8 +294,8 @@ export const CATEGORY_SEO_DATA: Record<string, CategorySeoData> = {
     detailedGuide: {
       heading: "Blessing Your New Home with Loved Ones",
       paragraphs: [
-        "Stepping into a new home is one of life's proudest accomplishments. A Griha Pravesh or Vastu Shanti ceremony sanctifies the premises with positive energy, family blessings, and gratitude.",
-        "Add an interactive Google Maps QR code to your invitation card so guests can drive straight to your new doorstep without calling for directions.",
+        "Stepping into a new home is one of life's proudest milestones. A Griha Pravesh or Vastu Shanti ceremony brings elders, neighbors, and close friends together for positive energy, sacred rituals, and shared meals.",
+        "Choose a traditional mango-leaf toran, sacred Kalash, or twilight villa invitation card background, update the family names and Puja muhurat in English, Marathi, or Hindi, and attach an interactive Google Maps QR code so guests can drive straight to your new doorstep without calling for directions.",
       ],
     },
     keyFeatures: [
@@ -324,6 +337,9 @@ export const CATEGORY_SEO_DATA: Record<string, CategorySeoData> = {
       "griha pravesh invitation card in hindi and english",
       "marathi vastu shanti invitation card maker",
       "gruhapravesam invitation cards in telugu",
+      "invitation card",
+      "invitation card design",
+      "invitation card background",
       "new home blessing invitation template with venue google maps qr code",
     ],
   },
@@ -339,10 +355,10 @@ export const CATEGORY_SEO_DATA: Record<string, CategorySeoData> = {
     leadParagraph:
       "Make memorable birthday party invitation cards online for kids and adults. Personalize party themes, cake cutting timings, party venue location QR code, and export in 300 DPI print quality.",
     detailedGuide: {
-      heading: "Design Fun and Exciting Birthday Invitations",
+      heading: "Create a Birthday Invitation Card Online Free in Minutes",
       paragraphs: [
-        "Every birthday is a celebration of another year of memories, growth, and joy. Whether it's a baby's milestone first birthday, a vibrant jungle safari theme, or an elegant adult party, an exciting invitation card gets everyone thrilled.",
-        "Add the birthday star's photo, party theme details, and an instant venue location QR code for hassle-free guest arrivals.",
+        "Every birthday is a celebration of another year of memories, growth, and joy. Whether you are planning a baby's milestone 1st birthday invitation card, a lively jungle safari party, or an elegant evening dinner for adults, the right invitation card design gets everyone excited before they even arrive.",
+        "Our online birthday invitation card maker lets you create a birthday invitation card online free without watermarks or sign-ups. Pick your favorite invitation background, upload a cute portrait of the birthday star, add cake-cutting timings and a Google Maps venue QR code, and download in print-ready 300 DPI.",
       ],
     },
     keyFeatures: [
@@ -380,10 +396,15 @@ export const CATEGORY_SEO_DATA: Record<string, CategorySeoData> = {
       },
     ],
     stuffedKeywords: [
+      "birthday invitation card",
+      "1st birthday invitation card",
+      "create birthday invitation card online free",
       "first birthday invitation card maker online free",
       "baby birthday invitation card with photo",
       "kids birthday party invitation template whatsapp",
       "jungle theme birthday invitation card",
+      "invitation card maker",
+      "invitation card background",
       "1st birthday card maker 300 dpi print ready",
     ],
   },

@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export const Footer = () => {
   return (
@@ -7,14 +8,9 @@ export const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* Brand Bio */}
         <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-600 flex items-center justify-center text-white font-serif font-bold text-sm shadow-md">
-              IC
-            </div>
-            <span className="font-serif font-bold text-base text-foreground">
-              Invitation<span className="text-amber-500">CardMaker</span>.in
-            </span>
-          </div>
+          <Link href="/" className="w-fit transition-opacity hover:opacity-90">
+            <BrandLogo className="h-8 w-auto" />
+          </Link>
           <p className="text-muted-foreground leading-relaxed">
             India&apos;s leading high-resolution online invitation maker. Create and download wedding, birthday, and
             traditional ceremony cards in 2 minutes with print-ready 300 DPI clarity and Google Maps QR codes.

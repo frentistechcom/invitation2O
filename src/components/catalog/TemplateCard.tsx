@@ -16,9 +16,9 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({ template, compact = 
       <div className="group relative flex flex-col bg-card border border-border/80 hover:border-amber-500/70 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-amber-500/10 transition-all duration-200">
         {/* Compact Thumbnail Aspect Ratio 2:3 */}
         <Link
-          href={`/editor?template=${template.id}`}
+          href={`/templates/${template.category}/${template.slug}`}
           className="relative w-full aspect-[2/3] bg-secondary overflow-hidden block"
-          title={`Customize ${template.title}`}
+          title={`View ${template.title} Invitation Card Design`}
         >
           <picture className="w-full h-full block">
             {(template.thumbnail || template.backgroundImage).match(/\.(jpg|jpeg|png)$/i) && (
@@ -30,7 +30,9 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({ template, compact = 
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={template.thumbnail || template.backgroundImage}
-              alt={`${template.title} - Customizable Indian Invitation Card`}
+              alt={`${template.title} - ${template.categoryName} Invitation Card Design`}
+              width={template.width}
+              height={template.height}
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -55,9 +57,11 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({ template, compact = 
 
         {/* Compact Bottom Caption */}
         <div className="p-2.5 flex flex-col gap-1 justify-between bg-card">
-          <h3 className="font-semibold text-xs text-foreground group-hover:text-amber-500 transition-colors truncate font-sans">
-            {template.title}
-          </h3>
+          <Link href={`/templates/${template.category}/${template.slug}`}>
+            <h3 className="font-semibold text-xs text-foreground group-hover:text-amber-500 transition-colors truncate font-sans">
+              {template.title}
+            </h3>
+          </Link>
           <div className="flex items-center justify-between text-[11px] text-muted-foreground">
             <span className="truncate">{template.categoryName}</span>
             <Link
@@ -76,9 +80,9 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({ template, compact = 
     <div className="group relative flex flex-col bg-card border border-border/80 hover:border-amber-500/60 rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-amber-500/10 transition-all duration-300">
       {/* Thumbnail Aspect Ratio 2:3 */}
       <Link
-        href={`/editor?template=${template.id}`}
+        href={`/templates/${template.category}/${template.slug}`}
         className="relative w-full aspect-[2/3] bg-secondary overflow-hidden block"
-        title={`Customize ${template.title}`}
+        title={`View ${template.title} Invitation Card Design`}
       >
         {/* Render Thumbnail (Static image with text for Google Images & Users) */}
         <picture className="w-full h-full block">
@@ -91,7 +95,9 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({ template, compact = 
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={template.thumbnail || template.backgroundImage}
-            alt={`${template.title} - Free Customizable Indian Invitation Card Template`}
+            alt={`${template.title} - Free ${template.categoryName} Invitation Card Template`}
+            width={template.width}
+            height={template.height}
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -117,9 +123,11 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({ template, compact = 
       {/* Card Info Below */}
       <div className="p-4 sm:p-5 flex flex-col gap-2 flex-1 justify-between bg-card">
         <div>
-          <h3 className="font-semibold text-sm text-foreground group-hover:text-amber-500 transition-colors line-clamp-1 font-serif">
-            {template.title}
-          </h3>
+          <Link href={`/templates/${template.category}/${template.slug}`}>
+            <h3 className="font-semibold text-sm text-foreground group-hover:text-amber-500 transition-colors line-clamp-1 font-serif">
+              {template.title}
+            </h3>
+          </Link>
           <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5 leading-relaxed">
             {template.description}
           </p>

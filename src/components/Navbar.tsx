@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { BrandLogo } from "@/components/BrandLogo";
 import { Sparkles, Menu, X, ArrowRight, Heart, Cake, Baby, Home, Bell } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -28,18 +29,8 @@ export const Navbar = () => {
     <header className="sticky top-0 z-40 w-full bg-background/90 backdrop-blur-xl border-b border-border transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-600 flex items-center justify-center shadow-md shadow-amber-500/20 text-white font-serif font-bold text-base group-hover:scale-105 transition-transform">
-            IC
-          </div>
-          <div className="flex flex-col">
-            <span className="font-serif font-bold text-sm sm:text-base tracking-tight text-foreground leading-none">
-              Invitation<span className="text-amber-500">CardMaker</span>
-            </span>
-            <span className="text-[9px] text-muted-foreground tracking-widest uppercase font-medium mt-0.5 hidden xs:inline">
-              Indian Card Studio
-            </span>
-          </div>
+        <Link href="/" className="flex items-center shrink-0 group transition-opacity hover:opacity-90">
+          <BrandLogo className="h-8 sm:h-9 w-auto" priority />
         </Link>
 
         {/* Desktop Navigation Links */}

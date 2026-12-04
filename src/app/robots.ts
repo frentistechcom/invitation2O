@@ -7,8 +7,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
-        disallow: ["/api/", "/templates/backgrounds/"],
+        allow: ["/", "/templates/previews/"],
+        disallow: ["/api/", "/templates/backgrounds/", "/editor", "/template-editor"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

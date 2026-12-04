@@ -2,63 +2,82 @@ import { MetadataRoute } from "next";
 import { CATEGORIES, SAMPLE_TEMPLATES } from "@/data/templates";
 import { MULTILINGUAL_SEO_PAGES } from "@/data/multilingual-seo-pages";
 
+const LAST_MODIFIED = "2026-12-05T00:00:00.000Z";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://invitationcardmaker.in";
-  const currentDate = new Date().toISOString();
 
   // 1. Root and Catalog pages
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}`,
-      lastModified: currentDate,
+      url: baseUrl,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "daily",
       priority: 1.0,
+      images: [
+        `${baseUrl}${SAMPLE_TEMPLATES[0].thumbnail || SAMPLE_TEMPLATES[0].backgroundImage}`,
+      ],
     },
     {
       url: `${baseUrl}/templates`,
-      lastModified: currentDate,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "daily",
       priority: 0.95,
     },
   ];
 
-  // 2. Category Pages
-  const categoryRoutes: MetadataRoute.Sitemap = CATEGORIES.filter((c) => c.slug !== "all").map((cat) => ({
-    url: `${baseUrl}/templates/${cat.slug}`,
-    lastModified: currentDate,
-    changeFrequency: "daily",
-    priority: 0.9,
+  // 2. Category Pages (with category template preview images)
+  const categoryRoutes: MetadataRoute.Sitemap = CATEGORIES.filter((c) => c.slug !== "all").map((cat) => {
+    const catImages = SAMPLE_TEMPLATES.filter((t) => t.category === cat.slug)
+      .slice(0, 6)
+      .map((t) => `${baseUrl}${t.thumbnail || t.backgroundImage}`);
+
+    return {
+      url: `${baseUrl}/templates/${cat.slug}`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "daily",
+      priority: 0.9,
+      images: catImages,
+    };
+  });
+
+  // 3. Individual Template / Frame SEO Pages (with image sitemap entries)
+  const templateDetailRoutes: MetadataRoute.Sitemap = SAMPLE_TEMPLATES.map((template) => ({
+    url: `${baseUrl}/templates/${template.category}/${template.slug}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: "weekly",
+    priority: 0.85,
+    images: [`${baseUrl}${template.thumbnail || template.backgroundImage}`],
   }));
 
-  // 3. Multilingual Landing Pages (/marathi/namkaran-invitation-card, /english/naming-ceremony, /hindi/namkaran-sanskar)
-  const multilingualRoutes: MetadataRoute.Sitemap = MULTILINGUAL_SEO_PAGES.map((page) => ({
-    url: `${baseUrl}/${page.lang}/${page.slug}`,
-    lastModified: currentDate,
-    changeFrequency: "daily",
-    priority: 0.92,
-  }));
+  // 4. Multilingual Landing Pages
+  const multilingualRoutes: MetadataRoute.Sitemap = MULTILINGUAL_SEO_PAGES.map((page) => {
+    const pageImages = SAMPLE_TEMPLATES.filter((t) => t.category === page.category)
+      .slice(0, 4)
+      .map((t) => `${baseUrl}${t.thumbnail || t.backgroundImage}`);
 
-  // 4. Language Index Pages (/marathi, /english, /hindi)
+    return {
+      url: `${baseUrl}/${page.lang}/${page.slug}`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.92,
+      images: pageImages,
+    };
+  });
+
+  // 5. Language Index Pages (/marathi, /english, /hindi)
   const languageRootRoutes: MetadataRoute.Sitemap = ["marathi", "english", "hindi"].map((lang) => ({
     url: `${baseUrl}/${lang}`,
-    lastModified: currentDate,
-    changeFrequency: "daily",
-    priority: 0.88,
-  }));
-
-  // 5. Editor Deeplinks for Individual Templates
-  const templateRoutes: MetadataRoute.Sitemap = SAMPLE_TEMPLATES.map((template) => ({
-    url: `${baseUrl}/editor?template=${template.id}`,
-    lastModified: currentDate,
+    lastModified: LAST_MODIFIED,
     changeFrequency: "weekly",
-    priority: 0.7,
+    priority: 0.88,
   }));
 
   return [
     ...staticRoutes,
     ...categoryRoutes,
+    ...templateDetailRoutes,
     ...multilingualRoutes,
     ...languageRootRoutes,
-    ...templateRoutes,
   ];
 }

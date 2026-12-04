@@ -47,6 +47,9 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     seo?.metaDescription ||
     `Create customized ${cat.name} cards online in 2 minutes. Free demo text placement, Google Maps QR code, traditional Indian fonts, and print-ready 300 DPI download.`;
 
+  const firstTemplate = SAMPLE_TEMPLATES.find((t) => t.category === category);
+  const ogImage = firstTemplate?.thumbnail || firstTemplate?.backgroundImage || "/images/invitation-card-maker-logo-light.png";
+
   return {
     title,
     description,
@@ -61,6 +64,20 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       siteName: "InvitationCardMaker.in",
       locale: "en_IN",
       type: "website",
+      images: [
+        {
+          url: ogImage,
+          width: firstTemplate?.width || 731,
+          height: firstTemplate?.height || 1024,
+          alt: `${cat.name} Invitation Card Templates`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
     },
   };
 }

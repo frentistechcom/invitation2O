@@ -45,7 +45,7 @@ export default function HomePage() {
       {
         "@type": "Question",
         name: "Is this free to use, and is there any watermark?",
-        answer: {
+        acceptedAnswer: {
           "@type": "Answer",
           text: "It is 100% free with no watermarks and no sign-up required. You can download crisp 300 DPI images ready for WhatsApp and printing.",
         },
@@ -140,7 +140,11 @@ export default function HomePage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={SAMPLE_TEMPLATES[0].thumbnail || SAMPLE_TEMPLATES[0].backgroundImage}
-                      alt="Sample Indian Wedding Invitation Card"
+                      alt="Royal Dulha Dulhan Indian Wedding Invitation Card Design"
+                      width={731}
+                      height={1024}
+                      fetchPriority="high"
+                      decoding="async"
                       className="absolute inset-0 w-full h-full object-cover"
                     />
 
@@ -439,6 +443,52 @@ export default function HomePage() {
               <div className="text-xs font-semibold text-muted-foreground">
                 — Snehal &amp; Mandar Patil, Mumbai
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* HUMAN-WRITTEN GUIDE: INVITATION CARD DESIGN & BACKGROUND */}
+      <section className="py-14 md:py-20 border-t border-border/70">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="p-6 sm:p-10 rounded-3xl bg-card border border-border shadow-sm space-y-5">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-500">
+                Invitation Card Maker Guide
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-foreground mt-1">
+                Every Occasion Starts with the Right Invitation Card Design
+              </h2>
+            </div>
+
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              A thoughtful <strong className="text-foreground font-medium">invitation card</strong> does more than share a date and address—it gives your guests a warm first glimpse of the celebration ahead. Whether you are preparing a traditional Hindu <strong className="text-foreground font-medium">wedding invitation card</strong>, a <strong className="text-foreground font-medium">marriage invitation card</strong> for relatives across cities, or an <strong className="text-foreground font-medium">engagement invitation card with name editing free</strong>, our studio lets you personalize every detail right in your browser.
+            </p>
+
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Each <strong className="text-foreground font-medium">invitation card background</strong> in our library is illustrated at high resolution so colors, Ganesha motifs, marigold borders, and floral frames never look pixelated. You can also <strong className="text-foreground font-medium">create a birthday invitation card online free</strong>—from a playful <strong className="text-foreground font-medium">1st birthday invitation card</strong> with your baby&apos;s photo to milestone family dinners—or customize a heartfelt <strong className="text-foreground font-medium">baby shower invitation card</strong> for Godh Bharai and Dohale Jevan.
+            </p>
+
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Unlike bulky <strong className="text-foreground font-medium">wedding invitation video</strong> files that take ages to load or get compressed in group chats, a crisp 300 DPI digital card opens immediately on WhatsApp, stays readable for elders, and doubles as a print-ready file for your local press.
+            </p>
+
+            <div className="pt-3 flex flex-wrap gap-2 text-xs">
+              <Link href="/templates/wedding" className="px-3 py-1.5 rounded-lg bg-secondary hover:bg-amber-500/15 border border-border transition-colors font-medium">
+                Wedding Invitation Templates
+              </Link>
+              <Link href="/templates/birthday" className="px-3 py-1.5 rounded-lg bg-secondary hover:bg-amber-500/15 border border-border transition-colors font-medium">
+                Birthday &amp; 1st Birthday Cards
+              </Link>
+              <Link href="/templates/baby-shower" className="px-3 py-1.5 rounded-lg bg-secondary hover:bg-amber-500/15 border border-border transition-colors font-medium">
+                Baby Shower Invitation Cards
+              </Link>
+              <Link href="/templates/housewarming" className="px-3 py-1.5 rounded-lg bg-secondary hover:bg-amber-500/15 border border-border transition-colors font-medium">
+                Griha Pravesh &amp; Vastu Shanti
+              </Link>
+              <Link href="/templates/naming-ceremony" className="px-3 py-1.5 rounded-lg bg-secondary hover:bg-amber-500/15 border border-border transition-colors font-medium">
+                Naming Ceremony &amp; Namkaran
+              </Link>
             </div>
           </div>
         </div>
