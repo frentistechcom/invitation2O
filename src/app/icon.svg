@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <linearGradient id="petalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E11D2E"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square card background -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgGrad)" stroke="#F59E0B" stroke-width="14"/>
+  <!-- Big "i" dot -->
+  <circle cx="268" cy="112" r="54" fill="#1C1917"/>
+  <!-- Gold accent wedge -->
+  <path d="M278 248 L324 222 L324 290 Z" fill="#F59E0B"/>
+  <!-- Crimson petal swoosh -->
+  <path d="M130 174 C130 174, 215 170, 265 184 C315 198, 336 238, 322 276 C265 270, 200 258, 162 232 C136 214, 130 192, 130 174 Z" fill="url(#petalGrad)"/>
+  <!-- Big bold "i" stem -->
+  <path d="M214 256 C252 264, 290 272, 324 278 L324 442 C264 442, 214 404, 214 342 Z" fill="#1C1917"/>
+</svg>
