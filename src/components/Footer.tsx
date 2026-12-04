@@ -65,13 +65,38 @@ export const Footer = () => {
           <Link href="/contact" className="hover:text-amber-500 transition-colors">
             Contact Support
           </Link>
-          <span className="text-muted-foreground mt-2">support@invitationcardmaker.in</span>
+          <a
+            href="mailto:hello@invitationcardmaker.in"
+            className="text-muted-foreground hover:text-amber-500 transition-colors mt-2"
+          >
+            hello@invitationcardmaker.in
+          </a>
+          <a
+            href="tel:+918208493820"
+            className="text-muted-foreground hover:text-amber-500 transition-colors"
+          >
+            +91 8208493820
+          </a>
+          <span className="text-[11px] text-muted-foreground/80">
+            R7, Life Republic, Hinjewadi, Pune
+          </span>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between text-[11px] text-muted-foreground gap-2">
         <p>© {new Date().getFullYear()} InvitationCardMaker.in. All rights reserved.</p>
-        <p>Built with Next.js 15, Tailwind CSS &amp; High-DPI Vector Engine.</p>
+        <p>
+          Developed by{" "}
+          <a
+            href="https://frentistech.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-foreground hover:text-amber-500 transition-colors"
+          >
+            Frentis Tech
+          </a>{" "}
+          — Website Development Company
+        </p>
       </div>
     </footer>
   );
