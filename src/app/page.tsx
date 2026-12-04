@@ -4,6 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { TemplateCard } from "@/components/catalog/TemplateCard";
 import { SAMPLE_TEMPLATES, CATEGORIES } from "@/data/templates";
+import { isEnglishTemplate } from "@/lib/template-filters";
 import {
   Sparkles,
   ArrowRight,
@@ -20,7 +21,9 @@ import {
 } from "lucide-react";
 
 export default function HomePage() {
-  const featuredTemplates = SAMPLE_TEMPLATES.filter((t) => t.featured);
+  const featuredTemplates = SAMPLE_TEMPLATES.filter(
+    (t) => t.featured && isEnglishTemplate(t)
+  );
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -175,9 +178,9 @@ export default function HomePage() {
       </section>
 
       {/* QUICK CATEGORY STRIP */}
-      <section className="py-6 bg-secondary/30 border-b border-border/60">
+      <section className="py-5 sm:py-6 bg-secondary/30 border-b border-border/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-none justify-start md:justify-center">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             {CATEGORIES.filter((c) => c.slug !== "all").map((cat) => (
               <Link
                 key={cat.id}

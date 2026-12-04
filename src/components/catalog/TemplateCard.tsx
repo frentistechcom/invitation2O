@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { CardTemplate } from "@/types/editor";
+import { getTemplateSeoPath } from "@/lib/template-url";
 import { Edit3, Sparkles } from "lucide-react";
 
 interface TemplateCardProps {
@@ -16,7 +17,7 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({ template, compact = 
       <div className="group relative flex flex-col bg-card border border-border/80 hover:border-amber-500/70 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-amber-500/10 transition-all duration-200">
         {/* Compact Thumbnail Aspect Ratio 2:3 */}
         <Link
-          href={`/templates/${template.category}/${template.slug}`}
+          href={getTemplateSeoPath(template.category, template.slug)}
           className="relative w-full aspect-[2/3] bg-secondary overflow-hidden block"
           title={`View ${template.title} Invitation Card Design`}
         >
@@ -57,7 +58,7 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({ template, compact = 
 
         {/* Compact Bottom Caption */}
         <div className="p-2.5 flex flex-col gap-1 justify-between bg-card">
-          <Link href={`/templates/${template.category}/${template.slug}`}>
+          <Link href={getTemplateSeoPath(template.category, template.slug)}>
             <h3 className="font-semibold text-xs text-foreground group-hover:text-amber-500 transition-colors truncate font-sans">
               {template.title}
             </h3>
@@ -80,7 +81,7 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({ template, compact = 
     <div className="group relative flex flex-col bg-card border border-border/80 hover:border-amber-500/60 rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-amber-500/10 transition-all duration-300">
       {/* Thumbnail Aspect Ratio 2:3 */}
       <Link
-        href={`/templates/${template.category}/${template.slug}`}
+        href={getTemplateSeoPath(template.category, template.slug)}
         className="relative w-full aspect-[2/3] bg-secondary overflow-hidden block"
         title={`View ${template.title} Invitation Card Design`}
       >
@@ -123,7 +124,7 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({ template, compact = 
       {/* Card Info Below */}
       <div className="p-4 sm:p-5 flex flex-col gap-2 flex-1 justify-between bg-card">
         <div>
-          <Link href={`/templates/${template.category}/${template.slug}`}>
+          <Link href={getTemplateSeoPath(template.category, template.slug)}>
             <h3 className="font-semibold text-sm text-foreground group-hover:text-amber-500 transition-colors line-clamp-1 font-serif">
               {template.title}
             </h3>

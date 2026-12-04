@@ -3,6 +3,11 @@
 import React, { useState } from "react";
 import { CardTemplate } from "@/types/editor";
 import { TemplateCard } from "./TemplateCard";
+import {
+  isEnglishTemplate,
+  isMarathiTemplate,
+  isHindiTemplate,
+} from "@/lib/template-filters";
 import { LayoutGrid, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 
@@ -32,40 +37,7 @@ export const CategoryTemplateGrid: React.FC<CategoryTemplateGridProps> = ({
   // English is selected by default
   const [activeTab, setActiveTab] = useState<"english" | "all" | "marathi" | "hindi">("english");
 
-  // Separate designs by language
-  const isMarathiTemplate = (t: CardTemplate) => {
-    const idLower = t.id.toLowerCase();
-    const slugLower = t.slug.toLowerCase();
-    const titleLower = t.title.toLowerCase();
-    const tagsLower = t.tags.map((tag) => tag.toLowerCase());
-
-    return (
-      idLower.includes("marathi") ||
-      slugLower.includes("marathi") ||
-      titleLower.includes("(marathi)") ||
-      tagsLower.includes("marathi") ||
-      tagsLower.includes("marathi birthday") ||
-      t.tags.includes("मराठी")
-    );
-  };
-
-  const isHindiTemplate = (t: CardTemplate) => {
-    const idLower = t.id.toLowerCase();
-    const slugLower = t.slug.toLowerCase();
-    const titleLower = t.title.toLowerCase();
-    const tagsLower = t.tags.map((tag) => tag.toLowerCase());
-
-    return (
-      idLower.includes("hindi") ||
-      slugLower.includes("hindi") ||
-      titleLower.includes("(hindi)") ||
-      tagsLower.includes("hindi") ||
-      tagsLower.includes("hindi birthday") ||
-      t.tags.includes("हिन्दी")
-    );
-  };
-
-  const englishTemplates = templates.filter((t) => !isMarathiTemplate(t) && !isHindiTemplate(t));
+  const englishTemplates = templates.filter(isEnglishTemplate);
   const marathiTemplates = templates.filter(isMarathiTemplate);
   const hindiTemplates = templates.filter(isHindiTemplate);
 

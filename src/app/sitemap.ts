@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { CATEGORIES, SAMPLE_TEMPLATES } from "@/data/templates";
 import { MULTILINGUAL_SEO_PAGES } from "@/data/multilingual-seo-pages";
+import { getTemplateSeoPath } from "@/lib/template-url";
 
 const LAST_MODIFIED = "2026-12-05T00:00:00.000Z";
 
@@ -43,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 3. Individual Template / Frame SEO Pages (with image sitemap entries)
   const templateDetailRoutes: MetadataRoute.Sitemap = SAMPLE_TEMPLATES.map((template) => ({
-    url: `${baseUrl}/templates/${template.category}/${template.slug}`,
+    url: `${baseUrl}${getTemplateSeoPath(template.category, template.slug)}`,
     lastModified: LAST_MODIFIED,
     changeFrequency: "weekly",
     priority: 0.85,

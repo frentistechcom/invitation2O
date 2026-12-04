@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { TemplateCard } from "@/components/catalog/TemplateCard";
 import { SAMPLE_TEMPLATES } from "@/data/templates";
+import { filterTemplatesByLanguage } from "@/lib/template-filters";
 import {
   getMultilingualSeoPage,
   getAllMultilingualParams,
@@ -72,8 +73,16 @@ export default async function MultilingualSeoLandingPage({ params }: PageProps) 
     notFound();
   }
 
-  // Filter templates for this specific category (baby-shower, naming-ceremony, wedding, housewarming, birthday)
-  const categoryTemplates = SAMPLE_TEMPLATES.filter((t) => t.category === page.category);
+  // Filter templates for this specific category, prioritizing the page's direct language (for Google visitors)
+  const allCategoryTemplates = SAMPLE_TEMPLATES.filter((t) => t.category === page.category);
+  const langMatchedTemplates = filterTemplatesByLanguage(allCategoryTemplates, page.lang);
+  const categoryTemplates =
+    page.lang === "english"
+      ? langMatchedTemplates
+      : [
+          ...langMatchedTemplates,
+          ...allCategoryTemplates.filter((t) => !langMatchedTemplates.includes(t)),
+        ];
   const categoryName =
     page.category === "baby-shower"
       ? "Baby Shower"

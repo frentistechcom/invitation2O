@@ -1,5 +1,5 @@
 import React from "react";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { TemplateCard } from "@/components/catalog/TemplateCard";
 import { SAMPLE_TEMPLATES, CATEGORIES } from "@/data/templates";
 import { CATEGORY_SEO_DATA } from "@/data/category-seo";
+import { getTemplateSeoPath, getTemplateSeoSlug } from "@/lib/template-url";
 import {
   ChevronRight,
   Sparkles,
@@ -27,20 +28,22 @@ interface TemplateDetailPageProps {
 export async function generateStaticParams() {
   return SAMPLE_TEMPLATES.map((t) => ({
     category: t.category,
-    slug: t.slug,
+    slug: getTemplateSeoSlug(t.slug),
   }));
 }
 
 export async function generateMetadata({ params }: TemplateDetailPageProps): Promise<Metadata> {
   const { category, slug } = await params;
-  const template = SAMPLE_TEMPLATES.find((t) => t.category === category && t.slug === slug);
+  const template = SAMPLE_TEMPLATES.find(
+    (t) => t.category === category && (getTemplateSeoSlug(t.slug) === slug || t.slug === slug)
+  );
 
   if (!template) {
     return { title: "Invitation Template Not Found | InvitationCardMaker.in" };
   }
 
   const imagePath = template.thumbnail || template.backgroundImage;
-  const canonicalUrl = `https://invitationcardmaker.in/templates/${template.category}/${template.slug}`;
+  const canonicalUrl = `https://invitationcardmaker.in${getTemplateSeoPath(template.category, template.slug)}`;
   const title = `${template.title} - Free ${template.categoryName} Invitation Card Design`;
   const description = `${template.description} Customize names, date, and venue online for free with our invitation card maker, add a Google Maps QR code, and download in 300 DPI.`;
 
@@ -146,10 +149,17 @@ function getCategoryGuideCopy(category: string, title: string) {
 
 export default async function TemplateDetailPage({ params }: TemplateDetailPageProps) {
   const { category, slug } = await params;
-  const template = SAMPLE_TEMPLATES.find((t) => t.category === category && t.slug === slug);
+  const template = SAMPLE_TEMPLATES.find(
+    (t) => t.category === category && (getTemplateSeoSlug(t.slug) === slug || t.slug === slug)
+  );
 
   if (!template) {
     notFound();
+  }
+
+  const canonicalSeoSlug = getTemplateSeoSlug(template.slug);
+  if (slug !== canonicalSeoSlug) {
+    permanentRedirect(getTemplateSeoPath(template.category, template.slug));
   }
 
   const currentCategory = CATEGORIES.find((c) => c.slug === category);
@@ -160,7 +170,7 @@ export default async function TemplateDetailPage({ params }: TemplateDetailPageP
     : null;
 
   const relatedTemplates = SAMPLE_TEMPLATES.filter(
-    (t) => t.category === category && t.slug !== slug
+    (t) => t.category === category && t.slug !== template.slug
   ).slice(0, 4);
 
   const guide = getCategoryGuideCopy(category, template.title);
@@ -195,7 +205,7 @@ export default async function TemplateDetailPage({ params }: TemplateDetailPageP
         "@type": "ListItem",
         position: 4,
         name: template.title,
-        item: `https://invitationcardmaker.in/templates/${category}/${slug}`,
+        item: `https://invitationcardmaker.in${getTemplateSeoPath(category, template.slug)}`,
       },
     ],
   };
