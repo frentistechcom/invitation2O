@@ -138,17 +138,17 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   const faqJsonLd = seo?.faqs?.length
     ? {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: seo.faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
-      }
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: seo.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    }
     : null;
 
   return (
@@ -259,25 +259,26 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           regionalHrefs={regionalHrefs}
         />
 
-        {/* Comprehensive SEO Editorial & Guide Section (Fed with high intent keywords) */}
-        {seo?.detailedGuide && (
-          <section className="mb-14 p-6 sm:p-8 rounded-3xl bg-card border border-border shadow-sm">
-            <div className="max-w-4xl">
+        {/* Comprehensive SEO Editorial & Guide Sections */}
+        {seo && (
+          <div className="space-y-10 mb-14">
+            {/* 1. What Is This Category Card About */}
+            <section className="p-6 sm:p-8 rounded-3xl bg-card border border-border shadow-sm">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-500">
-                Editorial Guide &amp; Features
+                About {currentCategory.name}
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-foreground mt-1 mb-4">
-                {seo.detailedGuide.heading}
+                {seo.aboutCategory.heading}
               </h2>
-              <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
-                {seo.detailedGuide.paragraphs.map((p, idx) => (
+              <div className="space-y-3.5 text-sm text-muted-foreground leading-relaxed">
+                {seo.aboutCategory.paragraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
               </div>
 
-              {/* Feature Highlights Grid */}
+              {/* 4 Key Features Grid */}
               {seo.keyFeatures && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-border">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8 pt-6 border-t border-border">
                   {seo.keyFeatures.map((feat, idx) => (
                     <div key={idx} className="p-4 rounded-2xl bg-secondary/50 border border-border/70">
                       <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
@@ -291,8 +292,95 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                   ))}
                 </div>
               )}
-            </div>
-          </section>
+            </section>
+
+            {/* 2. Step-by-Step How to Use */}
+            <section className="p-6 sm:p-8 rounded-3xl bg-card border border-border shadow-sm">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-500">
+                Step-by-Step Guide
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-foreground mt-1">
+                {seo.howToSteps.heading}
+              </h2>
+              <p className="text-sm text-muted-foreground mt-2 mb-6">
+                {seo.howToSteps.intro}
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {seo.howToSteps.steps.map((step, idx) => (
+                  <div
+                    key={idx}
+                    className="p-5 rounded-2xl bg-secondary/40 border border-border/80 flex flex-col gap-2"
+                  >
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 text-white font-bold text-xs flex items-center justify-center shadow-sm">
+                      {idx + 1}
+                    </div>
+                    <h3 className="text-sm font-semibold text-foreground mt-1">{step.title}</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{step.description}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* 3. How It Helps + Ready-to-Use Wording Ideas */}
+            <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-card border border-border shadow-sm">
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-500">
+                  Why Families Choose Us
+                </span>
+                <h2 className="text-2xl font-serif font-bold text-foreground mt-1">
+                  {seo.howItHelps.heading}
+                </h2>
+                <p className="text-sm text-muted-foreground mt-2 mb-5">{seo.howItHelps.intro}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {seo.howItHelps.points.map((pt, idx) => (
+                    <div key={idx} className="p-4 rounded-2xl bg-secondary/40 border border-border/70">
+                      <h3 className="text-sm font-semibold text-foreground flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                        <span>{pt.title}</span>
+                      </h3>
+                      <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed pl-6">
+                        {pt.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-card border border-border shadow-sm flex flex-col justify-between">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-500">
+                    Copy &amp; Customize
+                  </span>
+                  <h2 className="text-2xl font-serif font-bold text-foreground mt-1 mb-4">
+                    {seo.wordingExamples.heading}
+                  </h2>
+                  <div className="space-y-4">
+                    {seo.wordingExamples.examples.map((ex, idx) => (
+                      <div
+                        key={idx}
+                        className="p-4 rounded-2xl bg-secondary/50 border border-border/80"
+                      >
+                        <div className="text-xs font-semibold text-amber-600 dark:text-amber-400 mb-1.5">
+                          {ex.label}
+                        </div>
+                        <p className="text-xs text-muted-foreground leading-relaxed italic">
+                          &ldquo;{ex.text}&rdquo;
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <Link
+                  href={`/editor?template=${categoryTemplates[0]?.id || "charming-dulha-dulhan-wedding"}`}
+                  className="mt-6 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-md transition-all"
+                >
+                  <span>Start Customizing {currentCategory.name} Card</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </section>
+          </div>
         )}
 
         {/* Category FAQs Section */}
