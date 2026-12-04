@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "build": "next build --webpack",
     "optimize:images": "node scripts/optimize-templates.mjs",
     "start": "next start",
     "lint": "next lint"
